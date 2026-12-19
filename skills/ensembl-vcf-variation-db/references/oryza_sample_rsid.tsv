@@ -1,0 +1,20 @@
+# Input for scripts/set_sample_rsid.sh: Gramene Oryza cores, Dec 2026 (see oryza_rice_rsid_eva6.md)
+# core_db  rsID  chrom  pos  ref  alt  source_name
+oryza_barthii_core_8_108_4        rs352794423  3 24500366 C T rsID_EVA6
+oryza_glumaepatula_core_8_108_4   rs352794423  3 27841690 C T rsID_EVA6
+oryza_indicair8_core_8_108_1      rs352794423  3 27384613 T C rsID_EVA6
+oryza_meridionalis_core_8_108_4   rs352794423  3 28975331 C T rsID_EVA6
+oryza_punctata_core_8_108_4       rs352794423  3 29459914 C T rsID_EVA6
+oryza_rufipogon_core_8_108_11     rs352794423  3 23776589 C T rsID_EVA6
+oryza_sativakitaake_core_8_108_1  rs352794423  3 25890292 T C rsID_EVA6
+oryza_sativa125619_core_8_108_1   rs352794423  3 27563860 T C rsID_EVA6
+oryza_sativa127518_core_8_108_1   rs352794423  3 28539360 T C rsID_EVA6
+oryza_sativa127564_core_8_108_1   rs352794423  3 27793009 T C rsID_EVA6
+oryza_sativa128077_core_8_108_1   rs352794423  3 26226328 T C rsID_EVA6
+oryza_sativa132278_core_8_108_1   rs352794423  3 26214433 T C rsID_EVA6
+oryza_sativa132424_core_8_108_1   rs352794423  3 28081072 T C rsID_EVA6
+oryza_sativaazucena_core_8_108_1  rs352794423  3 27153152 T C rsID_EVA6
+oryza_brachyantha_core_8_108_4    rs5636793039 1 47354    C T rsID_EVA6
+oryza_glaberrima_core_8_108_4     rs5458119574 1 12997    G A rsID_EVA6
+oryza_sativa127652_core_8_108_1   rs5458118684 1 13007    C G rsID_EVA6
+oryza_sativa125827_core_8_108_1   rs5636793597 1 12999    A T rsID_EVA6

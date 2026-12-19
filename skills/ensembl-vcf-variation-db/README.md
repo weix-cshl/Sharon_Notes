@@ -11,9 +11,13 @@ subsites):
 3. register the genome under a chosen `data_release_id` in the site's Ensembl
    metadata DB, without `metadata_updater.pl`'s release-lookup ambiguity.
 
-See [SKILL.md](SKILL.md) for the workflow and gotchas, and
-[references/vitis_viniferat2t.md](references/vitis_viniferat2t.md) for the
-worked grape T2T example.
+Before step 1, put the VCFs under `/usr/local/vcf/<species>/<assembly>/`
+and describe them in the site's `<species>_vcf.json` (step 0 in SKILL.md).
+
+See [SKILL.md](SKILL.md) for the workflow and gotchas. Worked examples:
+[references/vitis_viniferat2t.md](references/vitis_viniferat2t.md) (grape T2T)
+and [references/oryza_rice_rsid_eva6.md](references/oryza_rice_rsid_eva6.md)
+(rice: 22 genomes of remapped EVA rsIDs, 18 variation DBs, live and dev sites).
 
 ## Layout
 
@@ -21,7 +25,11 @@ worked grape T2T example.
 - `scripts/create_vardb.sh`: step 1
 - `scripts/pick_rsid.sh`: step 2 helper (nearest biallelic SNPs to a position)
 - `scripts/register_genome.sh`: step 4 (metadata registration, with a backup first)
-- `references/vitis_viniferat2t.md`: worked example
+- `scripts/set_sample_rsid.sh`: step 2 for many cores from a TSV (dry run, `--apply`, `--replace`)
+- `scripts/check_vcf_assembly.sh`: which assembly a VCF was made against (lengths + REF match)
+- `references/vitis_viniferat2t.md`: worked example (grape)
+- `references/oryza_rice_rsid_eva6.md`: worked example (rice pan-genome, EVA6 rsIDs)
+- `references/oryza_sample_rsid.tsv`: example input for `set_sample_rsid.sh`
 
 ## Usage
 
