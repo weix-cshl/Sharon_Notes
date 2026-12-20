@@ -170,7 +170,7 @@ Status below was read back from every `oryza_*_core_*` DB on 2026-12-20
 | oryza_sativa125827_core_8_108_1 | rs5636793597;vf=1:12999:A_T:rsID_EVA6 | replaced 12-20 (was Chr01_2791752_G_A; LiXu has no chr 3) |
 | oryza_glaberrima_core_8_108_4 | rs5636793225;vf=1:41398:C_A:rsID_EVA6 | set outside these scripts; differs from the planned rs5458119574 1:12997 G_A |
 | oryza_aus_core_8_108_2 and _9_108_2vcf | rs5636793180;vf=1:14832:C_A:rsID_EVA6 | set outside these scripts |
-| **oryza_brachyantha_core_8_108_4** | **rs53170792 (old, unchanged)** | **still to do**: the add script skips cores that already have rows; needs a replace with rs5636793039;vf=1:47354:C_T:rsID_EVA6 |
+| oryza_brachyantha_core_8_108_4 | rs5636793039;vf=1:47354:C_T:rsID_EVA6 | replaced 12-20 (was rs53170792; the 12-18 add script had skipped it; no SNP in 1:1-47kb). Backup `sample_rsid_replaced_backup_20261220_154647.sql` |
 
 `sample.variation_text` is the bare rsID in every case.
 
@@ -267,6 +267,6 @@ VCFs lack whole chromosomes:
 - The sample `vf=` chromosome is whatever the VCF uses (`3`), not `Chr03`.
   The core must have that name or synonym; the script checks this.
 - Not done yet: metadata registration (step 4) for the new
-  variation DBs; brachyantha sample replace; Apache restarts (`restart_server -r`) on both sites.
+  variation DBs; Apache restarts (`restart_server -r`) on both sites.
 - crestone's MySQL client logs in to cabot through `~/.my.cnf`, so DB scripts can run there
   as well as on squam.

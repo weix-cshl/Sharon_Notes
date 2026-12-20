@@ -1,4 +1,4 @@
-# Input for scripts/set_sample_rsid.sh: Gramene Oryza cores, as in the DBs on 2026-12-20 (brachyantha not yet applied; see oryza_rice_rsid_eva6.md)
+# Input for scripts/set_sample_rsid.sh: Gramene Oryza cores, as in the DBs on 2026-12-20 (see oryza_rice_rsid_eva6.md)
 # core_db  rsID  chrom  pos  ref  alt  source_name
 oryza_barthii_core_8_108_4        rs352794423  3 24500366 C T rsID_EVA6
 oryza_glumaepatula_core_8_108_4   rs352794423  3 27841690 C T rsID_EVA6
