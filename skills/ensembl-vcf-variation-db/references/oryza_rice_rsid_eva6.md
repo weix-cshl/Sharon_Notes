@@ -145,34 +145,76 @@ comes from that genome's numbered VCF. Where it is absent, the nearest
 biallelic SNP (not flagged ASMM/ALMM) to the site's example region
 `1:8001-18000` was used, after checking that the position has a single record.
 
-| Core DB | sample.variation_param | How |
-|---|---|---|
-| oryza_indicair8_core_8_108_1 | rs352794423;vf=3:27384613:T_C:rsID_EVA6 | inserted |
-| oryza_meridionalis_core_8_108_4 | rs352794423;vf=3:28975331:C_T:rsID_EVA6 | inserted |
-| oryza_rufipogon_core_8_108_11 | rs352794423;vf=3:23776589:C_T:rsID_EVA6 | inserted |
-| oryza_sativakitaake_core_8_108_1 | rs352794423;vf=3:25890292:T_C:rsID_EVA6 | inserted |
-| oryza_sativa125619_core_8_108_1 | rs352794423;vf=3:27563860:T_C:rsID_EVA6 | inserted |
-| oryza_sativa127518_core_8_108_1 | rs352794423;vf=3:28539360:T_C:rsID_EVA6 | inserted |
-| oryza_sativa127564_core_8_108_1 | rs352794423;vf=3:27793009:T_C:rsID_EVA6 | inserted |
-| oryza_sativa128077_core_8_108_1 | rs352794423;vf=3:26226328:T_C:rsID_EVA6 | inserted |
-| oryza_sativa132278_core_8_108_1 | rs352794423;vf=3:26214433:T_C:rsID_EVA6 | inserted |
-| oryza_sativa132424_core_8_108_1 | rs352794423;vf=3:28081072:T_C:rsID_EVA6 | inserted |
-| oryza_barthii_core_8_108_4 | rs352794423;vf=3:24500366:C_T:rsID_EVA6 | script written, `--replace` (core already had rows) |
-| oryza_glumaepatula_core_8_108_4 | rs352794423;vf=3:27841690:C_T:rsID_EVA6 | script written, `--replace` (core already had rows) |
-| oryza_punctata_core_8_108_4 | rs352794423;vf=3:29459914:C_T:rsID_EVA6 | script written, `--replace` (core already had rows) |
-| oryza_sativaazucena_core_8_108_1 | rs352794423;vf=3:27153152:T_C:rsID_EVA6 | script written |
-| oryza_brachyantha_core_8_108_4 | rs5636793039;vf=1:47354:C_T:rsID_EVA6 | script written (no SNP in 1:1-47kb) |
-| oryza_glaberrima_core_8_108_4 | rs5458119574;vf=1:12997:G_A:rsID_EVA6 | script written |
-| oryza_sativa127652_core_8_108_1 | rs5458118684;vf=1:13007:C_G:rsID_EVA6 | script written (NaBo has no chr 3) |
-| oryza_sativa125827_core_8_108_1 | rs5636793597;vf=1:12999:A_T:rsID_EVA6 | script written (LiXu has no chr 3) |
+Status below was read back from every `oryza_*_core_*` DB on 2026-12-20
+(`mysql -h cabot` from crestone, which logs in with `~/.my.cnf`).
 
-`sample.variation_text` is the bare rsID in every case. Only rows marked "inserted"
-were confirmed from run output. Rows marked "script
-written" are in the batch input, but no run output was recorded. Check
-them with:
+| Core DB | sample.variation_param (in DB 2026-12-20) | How |
+|---|---|---|
+| oryza_indicair8_core_8_108_1 | rs352794423;vf=3:27384613:T_C:rsID_EVA6 | inserted 12-18 |
+| oryza_meridionalis_core_8_108_4 | rs352794423;vf=3:28975331:C_T:rsID_EVA6 | inserted 12-18 |
+| oryza_rufipogon_core_8_108_11 | rs352794423;vf=3:23776589:C_T:rsID_EVA6 | inserted 12-18 |
+| oryza_sativakitaake_core_8_108_1 | rs352794423;vf=3:25890292:T_C:rsID_EVA6 | inserted 12-18 |
+| oryza_sativa125619_core_8_108_1 | rs352794423;vf=3:27563860:T_C:rsID_EVA6 | inserted 12-18 |
+| oryza_sativa127518_core_8_108_1 | rs352794423;vf=3:28539360:T_C:rsID_EVA6 | inserted 12-18 |
+| oryza_sativa127564_core_8_108_1 | rs352794423;vf=3:27793009:T_C:rsID_EVA6 | inserted 12-18 |
+| oryza_sativa128077_core_8_108_1 | rs352794423;vf=3:26226328:T_C:rsID_EVA6 | inserted 12-18 |
+| oryza_sativa132278_core_8_108_1 | rs352794423;vf=3:26214433:T_C:rsID_EVA6 | inserted 12-18 |
+| oryza_sativa132424_core_8_108_1 | rs352794423;vf=3:28081072:T_C:rsID_EVA6 | inserted 12-18 |
+| oryza_sativa127652_core_8_108_1 | rs5458118684;vf=1:13007:C_G:rsID_EVA6 | inserted 12-18 (NaBo has no chr 3) |
+| oryza_barthii_core_8_108_4 | rs352794423;vf=3:24500366:C_T:rsID_EVA6 | replaced 12-18 (was rs53170792) |
+| oryza_glumaepatula_core_8_108_4 | rs352794423;vf=3:27841690:C_T:rsID_EVA6 | replaced 12-18 (was rs53170792) |
+| oryza_punctata_core_8_108_4 | rs352794423;vf=3:29459914:C_T:rsID_EVA6 | replaced 12-18 (was rs53170792) |
+| oryza_sativamh63_core_8_108_1 (live) | rs352794423;vf=3:28144595:T_C:rsID_EVA6 | replaced 12-20 (was Chr01_5725_C_T) |
+| oryza_sativamh63_core_9_108_3vcf (ricedev) | rs352794423;vf=3:28144595:T_C:rsID_EVA6 | replaced 12-20 (was Chr01_5725_C_T;vdb=variation;vf=1:5725:C_T:19K-RGP) |
+| oryza_sativaazucena_core_8_108_1 | rs352794423;vf=3:27153152:T_C:rsID_EVA6 | replaced 12-20 (was Chr01_465_A_T), see "Debug" below |
+| oryza_sativa125827_core_8_108_1 | rs5636793597;vf=1:12999:A_T:rsID_EVA6 | replaced 12-20 (was Chr01_2791752_G_A; LiXu has no chr 3) |
+| oryza_glaberrima_core_8_108_4 | rs5636793225;vf=1:41398:C_A:rsID_EVA6 | set outside these scripts; differs from the planned rs5458119574 1:12997 G_A |
+| oryza_aus_core_8_108_2 and _9_108_2vcf | rs5636793180;vf=1:14832:C_A:rsID_EVA6 | set outside these scripts |
+| **oryza_brachyantha_core_8_108_4** | **rs53170792 (old, unchanged)** | **still to do**: the add script skips cores that already have rows; needs a replace with rs5636793039;vf=1:47354:C_T:rsID_EVA6 |
+
+`sample.variation_text` is the bare rsID in every case.
+
+The MH63 rsID VCF is on MH63RS3. The MH63 replace script checked
+`assembly.default` = `MH63RS3` in each core before writing, and both
+the live and the ricedev core passed.
+
+Lesson: an "add" (insert-if-missing) script reports SKIPPED for any core
+that already has a sample. Those skips are easy to miss. When the old sample comes
+from a retired variation DB, the result is a broken example link. Prefer
+`--replace` (backup, then delete and insert in one transaction), and read the rows back afterwards.
+
+To check one core:
 
 ```bash
-mysql -h cabot -u weix -p -N -e "select meta_value from meta where meta_key='sample.variation_param'" <core_db>
+mysql -h cabot -u weix -N -e "select meta_value from meta where meta_key='sample.variation_param'" <core_db>
+```
+
+## Debug: broken azucena example link (ricedev, 2026-12-20)
+
+Symptom: `http://oryza-ensembl-dev.gramene.org/Oryza_sativaazucena/Variation/Explore?v=Chr01_465_A_T`
+(the "Example variant" link on Info/Index) showed no variant. Apache returned 200 and
+`logs/error.log` had no Perl error, so this was a data problem, not a code problem.
+
+1. `logs/access.log` showed the link came from `/Oryza_sativaazucena/Info/Index`,
+   and that link is built from the core meta `sample.variation_param`.
+2. The ricedev `oryza_sativaazucena.ini` has `DATABASE_CORE = oryza_sativaazucena_core_8_108_1`
+   and `DATABASE_VARIATION = oryza_sativaazucena_variation_9_108_1vcf`. The second was switched
+   from `_variation_8_108_1` on 12-18.
+3. The core still had `Chr01_465_A_T`, a variant from the retired `_variation_8_108_1`
+   DB. The new DB reads only the rsID VCF, which has no record at 1:465.
+   `sample_rsid_backup_20261218_212726.tsv` shows the 12-18 add script had found the old rows and skipped.
+4. 125827 was in the same state (`Chr01_2791752_G_A`).
+
+Fix: `replace_rice_sample_rsid_2more.sh` (ROWS = azucena rs352794423 3:27153152 T_C, and
+125827 rs5636793597 1:12999 A_T). It was first run as a dry run and then with `--apply` on crestone in
+`/usr/local/ensembl-108ricedev/`. Old rows are in `sample_rsid_replaced_backup_20261220_153607.sql`.
+Both rsIDs were first confirmed in the numbered VCFs under `/usr/local/vcf/`.
+
+Then restart so the site config is rebuilt from the DB. The `-r` flag deletes the cached config;
+a plain restart can keep the old link. httpd runs as root, so this needs sudo:
+
+```bash
+sudo /usr/local/ensembl-108ricedev/ensembl-webcode/ctrl_scripts/restart_server -r
 ```
 
 The batch script is `scripts/set_sample_rsid.sh` (TSV input, dry run by default,
@@ -224,5 +266,7 @@ VCFs lack whole chromosomes:
   which does not exist (the folder has `Oryza_aus_20K*.rh.vcf.gz`). It was left as is.
 - The sample `vf=` chromosome is whatever the VCF uses (`3`), not `Chr03`.
   The core must have that name or synonym; the script checks this.
-- Not done in this session: metadata registration (step 4) for the new
-  variation DBs, and Apache restarts on both sites.
+- Not done yet: metadata registration (step 4) for the new
+  variation DBs; brachyantha sample replace; Apache restarts (`restart_server -r`) on both sites.
+- crestone's MySQL client logs in to cabot through `~/.my.cnf`, so DB scripts can run there
+  as well as on squam.

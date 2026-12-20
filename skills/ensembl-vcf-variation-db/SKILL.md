@@ -117,6 +117,13 @@ the site's example region (`<site>/<Species>/Info/Index` links to `Location/View
 and check that the position has only one record.
 Example input: [references/oryza_sample_rsid.tsv](references/oryza_sample_rsid.tsv).
 
+**Switching a genome to a new (VCF) variation DB? Replace its sample too.** The old
+sample (e.g. `Chr01_465_A_T`) usually only exists in the retired DB, so the Info/Index
+"Example variant" link breaks with no error in the log. Use `--replace` (a plain add
+skips cores that already have rows), read the rows back, then run `restart_server -r`
+so the cached config is rebuilt. Worked case: azucena, in
+[references/oryza_rice_rsid_eva6.md](references/oryza_rice_rsid_eva6.md#debug-broken-azucena-example-link-ricedev-2026-12-20).
+
 **No DB password in the session?** Don't ask for it and don't type it.
 Write the batch script so the user runs it (it reads `MYSQL_PWD` or `~/.my.cnf`,
 or prompts with `read -s`), and have them paste the summary back.
